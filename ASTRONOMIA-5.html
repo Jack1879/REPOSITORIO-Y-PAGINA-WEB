@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de niveles de luz</title>
+
+</head>
+<body>
+<section id="e5">
+<h3> Niveles de luz (lux) </h3>
+<p>Ingresa valores. Escribe "no" para terminar.</p>
+<input id="luxVal" placeholder="lux o 'no'">
+<button onclick="ej5()">Agregar</button>
+<div class="output" id="out5"></div>
+</section>
+<script>
+let lux = [];
+function ej5() {
+let entrada = document.getElementById("luxVal").value.trim();
+document.getElementById("luxVal").value = "";
+// DO WHILE simulado: se ejecuta al menos una vez por clic
+if (entrada.toLowerCase() !== "no") {
+let num = parseFloat(entrada);
+if (!isNaN(num)) lux.push(num);
+}
+let out = "Valores ingresados: " + lux.join(", ");
+if (lux.some(v => v < 5)) {
+out += "\nNoche profunda detectada.";
+}
+document.getElementById("out5").innerText = out;
+}
+</script>
+
+</body>
+</html>

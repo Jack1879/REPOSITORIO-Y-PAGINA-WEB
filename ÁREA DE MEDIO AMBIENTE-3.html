@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contar focos de calor (>45°C)</title>
+</head>
+<body>
+<section id="e3">
+<h3>Focos de Calor</h3>
+<p>Ingresa temperaturas. Usa 0 para terminar.</p>
+<input type="number" id="temp" placeholder="Temperatura">
+<button onclick="ej3_add()">Agregar</button>
+
+<button onclick="ej3_fin()">Finalizar</button>
+<div class="output" id="out3"></div>
+</section>
+<script>
+let temps = [];
+function ej3_add() {
+let t = parseFloat(document.getElementById("temp").value);
+if (t === 0) return;
+temps.push(t);
+document.getElementById("out3").innerText =
+"Temperaturas: " + temps.join(", ");
+}
+function ej3_fin() {
+let i = 0;
+let cont = 0;
+while (i < temps.length) {
+if (temps[i] > 45) cont++;
+i++;
+}
+document.getElementById("out3").innerText =
+"Focos de calor (>45°C): " + cont;
+}
+</script>
+</body>
+</html>

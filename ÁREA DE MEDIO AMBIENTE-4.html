@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clasificación de Residuos</title>
+</head>
+<body>
+<section id="e4">
+<h3> Tipo de Residuo </h3>
+<p>1=Orgánico, 2=Plástico, 3=Papel/Cartón, 4=Vidrio</p>
+<input type="number" id="res" placeholder="Código (1-4)">
+<button onclick="ej4()">Clasificar</button>
+<div class="output" id="out4"></div>
+</section>
+<script>
+function ej4() {
+let c = parseInt(document.getElementById("res").value);
+let r = "";
+switch (c) {
+case 1: r = "Orgánico"; break;
+case 2: r = "Plástico"; break;
+case 3: r = "Papel/Cartón"; break;
+case 4: r = "Vidrio"; break;
+default: r = "Código inválido";
+}
+document.getElementById("out4").innerText = "Residuo: " + r;
+}
+</script>
+</body>
+</html>

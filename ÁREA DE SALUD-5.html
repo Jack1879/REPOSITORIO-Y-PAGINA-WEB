@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repetir mediciones de Saturación SpO2</title>
+</head>
+<body>
+<section id="e5">
+<h3> Medición de Saturación SpO2 </h3>
+<p>Ingresa saturaciones. Escribe "no" para terminar.</p>
+<input id="spo" placeholder="SpO2 o 'no'">
+<button onclick="ej5()">Agregar</button>
+<div class="output" id="out5"></div>
+</section>
+<script>
+let sats = [];
+function ej5() {
+let entrada = document.getElementById("spo").value.trim();
+document.getElementById("spo").value = "";
+// DO WHILE simulado: se ejecuta cada vez que el usuario hace clic
+if (entrada.toLowerCase() !== "no") {
+let num = parseFloat(entrada);
+if (!isNaN(num)) sats.push(num);
+}
+document.getElementById("out5").innerText =
+"SpO2 registradas: " + sats.join(", ");
+}
+</script>
+</body>
+</html>

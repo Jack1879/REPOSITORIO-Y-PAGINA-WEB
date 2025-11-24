@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niveles del Río (alerta si > 3 m)</title>
+</head>
+<body>
+<section id="e5">
+<h3> Monitoreo del Río </h3>
+<p>Ingresa niveles del río. Escribe "no" para terminar.</p>
+<input id="river" placeholder="Nivel en metros o 'no'">
+<button onclick="ej5()">Ingresar</button>
+<div class="output" id="out5"></div>
+</section>
+<script>
+let niveles = [];
+function ej5() {
+let entrada = document.getElementById("river").value.trim();
+let output = document.getElementById("out5");
+// DO WHILE simulado en cada clic → respeta el enunciado
+if (entrada.toLowerCase() !== "no") {
+let n = parseFloat(entrada);
+if (!isNaN(n)) niveles.push(n);
+}
+document.getElementById("river").value = "";
+let texto = "Niveles registrados: " + niveles.join(", ");
+if (niveles.some(v => v > 3)) {
+texto += "\n Alerta: el río superó 3 m.";
+}
+output.innerText = texto;
+}
+</script>
+</body>
+</html>

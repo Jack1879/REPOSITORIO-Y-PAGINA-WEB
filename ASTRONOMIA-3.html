@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contar cráteres lunares grandes</title>
+</head>
+<body>
+<section id="e3">
+<h3> Contar cráteres lunares grandes </h3>
+<p>Ingresa diámetros, 0 para terminar.</p>
+<input type="number" id="crater" placeholder="Diámetro">
+<button onclick="ej3_add()">Agregar</button>
+<button onclick="ej3_fin()">Finalizar</button>
+<div class="output" id="out3"></div>
+</section>
+<script>
+let crateres = [];
+function ej3_add() {
+let d = parseFloat(document.getElementById("crater").value);
+if (d === 0) return;
+crateres.push(d);
+
+document.getElementById("out3").innerText =
+"Diámetros registrados: " + crateres.join(", ");
+}
+function ej3_fin() {
+let i = 0, cont = 0;
+while (i < crateres.length) {
+if (crateres[i] > 50) cont++;
+i++;
+}
+document.getElementById("out3").innerText =
+"Cráteres > 50 km: " + cont;
+}
+</script>
+</body>
+</html>

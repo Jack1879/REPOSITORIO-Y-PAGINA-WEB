@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Clasificación de TRIAGE</title>
+</head>
+<body>
+<section id="e4">
+<h3>Clasificación TRIAGE </h3>
+<p>Códigos: 1=Rojo, 2=Amarillo, 3=Verde, 4=Azul</p>
+<input type="number" id="tr" placeholder="Código">
+<button onclick="ej4()">Clasificar</button>
+<div class="output" id="out4"></div>
+</section>
+<script>
+function ej4() {
+let c = parseInt(document.getElementById("tr").value);
+let cat = "";
+switch (c) {
+case 1: cat = "Rojo (Emergencia)"; break;
+case 2: cat = "Amarillo (Urgencia)"; break;
+case 3: cat = "Verde (Prioridad baja)"; break;
+case 4: cat = "Azul (No urgente)"; break;
+default: cat = "Código inválido"; break;
+}
+document.getElementById("out4").innerText = "Categoría: " + cat;
+}
+</script>
+</body>
+</html>

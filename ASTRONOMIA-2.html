@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Promedio de distancias</title>
+</head>
+<body>
+<section id="e2">
+<h3>Registrar distancias de planetas </h3>
+<input type="number" id="numPlanetas" placeholder="Cantidad de distancias">
+<button onclick="ej2_init()">Registrar</button>
+<div id="distInputs"></div>
+<button onclick="ej2_prom()">Calcular Promedio</button>
+<div class="output" id="out2"></div>
+</section>
+<script>
+let nPlan = 0;
+function ej2_init() {
+nPlan = parseInt(document.getElementById("numPlanetas").value);
+let box = document.getElementById("distInputs");
+box.innerHTML = "";
+for (let i = 0; i < nPlan; i++) {
+box.innerHTML += `<input id="dist${i}" placeholder="Distancia ${i+1} (millones
+km)"><br>`;
+}
+}
+function ej2_prom() {
+let total = 0;
+for (let i = 0; i < nPlan; i++) {
+total += parseFloat(document.getElementById(`dist${i}`).value);
+}
+document.getElementById("out2").innerText =
+
+"Promedio: " + (total / nPlan).toFixed(2) + " millones de km";
+}
+</script>
+
+</body>
+</html>

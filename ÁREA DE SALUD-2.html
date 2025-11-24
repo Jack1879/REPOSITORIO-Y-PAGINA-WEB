@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promedio de Temperaturas de Pacientes</title>
+</head>
+<body>
+<section id="e2">
+<h3> Temperaturas de Pacientes </h3>
+<input type="number" id="numPac" placeholder="Número de pacientes">
+<button onclick="ej2_init()">Registrar</button>
+<div id="tempInputs"></div>
+<button onclick="ej2_calc()">Calcular Promedio</button>
+<div class="output" id="out2"></div>
+</section>
+<script>
+let numP = 0;
+function ej2_init() {
+numP = parseInt(document.getElementById("numPac").value);
+let cont = document.getElementById("tempInputs");
+cont.innerHTML = "";
+for (let i = 0; i < numP; i++) {
+cont.innerHTML += `<input id="tp${i}" placeholder="Temp paciente ${i+1}"><br>`;
+
+}
+}
+function ej2_calc() {
+let suma = 0;
+for (let i = 0; i < numP; i++) {
+suma += parseFloat(document.getElementById(`tp${i}`).value);
+}
+document.getElementById("out2").innerText =
+"Promedio: " + (suma / numP).toFixed(2) + "°C";
+}
+</script>
+</body>
+</html>
